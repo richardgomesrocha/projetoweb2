@@ -1,0 +1,26 @@
+<h1>Enviar Nova Mensagem</h1>
+
+<form action="/mensagens" method="POST">
+    <label for="remetenteId">Remetente:</label>
+    <select name="remetenteId" required>
+        {{#each usuarios}}
+            <option value="{{this.id}}">{{this.nome}}</option>
+        {{/each}}
+    </select>
+    <br>
+
+    <label for="destinatarioId">Destinatário:</label>
+    <select name="destinatarioId" required>
+        {{#each usuarios}}
+            <option value="{{this.id}}">{{this.nome}}</option>
+        {{/each}}
+    </select>
+    <br>
+
+    <label for="texto">Mensagem:</label>
+    <textarea name="texto" required></textarea>
+    <br>
+
+    <button type="submit">Enviar Mensagem</button>
+</form>
+<a href="/mensagens">Voltar para a Lista</a>

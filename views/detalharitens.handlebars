@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Item</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>{{item.nome}}</h1>
+    <p><strong>Tipo:</strong> {{item.tipo}}</p>
+    
+    <p><strong>Categoria:</strong> {{item.Categoria.nome}}</p>
+    
+    <p><strong>Descrição:</strong> {{item.descricao}}</p>
+    <hr>
+    
+    <h2>Informações do Dono</h2>
+    <p><strong>Nome:</strong> <a href="/usuarios/ver/{{item.Usuario.id}}">{{item.Usuario.nome}}</a></p>
+    <p><strong>Email:</strong> {{item.Usuario.email}}</p>
+    
+    <br>
+    <a href="/itens">Voltar para Lista de Itens</a>
+</body>
+</html>

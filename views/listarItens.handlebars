@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Itens para Troca/Doação</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ <h1>Lista de Itens para Troca/Doação</h1>
+<a href="/itens/novo">Cadastrar Novo Item</a>
+
+{{#each itens}}
+    <div>
+        <h2>{{this.nome}} ({{this.tipo}})</h2>
+        <p>
+             {{this.Usuario.nome}} | 
+             {{this.Categoria.nome}} 
+        </p>
+        <p>Descrição: {{this.descricao}}</p>
+        <p>
+            <a href="/itens/{{this.id}}">Ver Detalhes</a> |
+            <a href="/itens/editar/{{this.id}}">Editar</a> |
+            <form method="POST" action="/itens/excluir/{{this.id}}" style="display:inline;">
+                <button type="submit">Excluir</button>
+            </form>
+        </p>
+    </div>
+    <hr>
+{{else}}
+    <p>Nenhum item cadastrado.</p>
+{{/each}}
+    <br>
+    <a href="/">Voltar para Home</a>
+</body>
+</html>
